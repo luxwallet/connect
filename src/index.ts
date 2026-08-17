@@ -38,20 +38,13 @@ export { verifyPolkadot } from './polkadot/verify.js';
 // Cardano CIP-8/CIP-30 (ed25519 over COSE_Sign1); pure-sync but routed via verifyProofAsync.
 export { verifyCardano } from './cardano/verify.js';
 
-// Browser wallet connectors + the high-level login flow. These import the
-// wallet libraries (viem, sats-connect, @tonconnect/sdk, @crossmarkio/sdk);
-// the server verify path above pulls NONE of them.
-export {
-  getConnector,
-  allConnectors,
-  EvmConnector,
-  SolanaConnector,
-  BitcoinConnector,
-  TonConnector,
-  XrpConnector,
-  PolkadotConnector,
-  CardanoConnector,
-} from './connectors.js';
+// Browser wallet connectors + the high-level login flow. A chain's wallet
+// library (viem, sats-connect, @tonconnect/sdk, @crossmarkio/sdk) is fetched
+// when that chain is asked for, so importing this barrel costs none of them.
+// The connector CLASSES are deliberately absent: naming one here is a static
+// import of its library for everyone. Import the one you want directly —
+// `@luxwallet/connect/bitcoin/connect`.
+export { getConnector, allConnectors } from './connectors.js';
 export type { ConnectorOptions, TonConnectorOptions } from './connectors.js';
 export { loginWithWallet } from './login.js';
 export type { LoginWithWalletParams, LoginResult } from './login.js';

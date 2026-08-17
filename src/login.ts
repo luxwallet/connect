@@ -9,8 +9,9 @@
  *   server: newChallenge() ─► client: loginWithWallet({chain, challenge})
  *           ─► SignedProof ─► server: verifyProof(proof, {domain, nonce})
  *
- * This module imports connectors, so it carries the wallet libs. Keep it out of
- * the server verify path.
+ * Only the chosen chain's wallet library is fetched — `getConnector` imports it
+ * on demand — so this module carries none of them until a login actually runs.
+ * Keep it out of the server verify path regardless.
  */
 import type { Account, Chain, LoginChallenge, SignedProof } from './types.js';
 import { getConnector, type ConnectorOptions } from './connectors.js';
@@ -38,7 +39,7 @@ export interface LoginResult {
  * session.
  */
 export async function loginWithWallet(params: LoginWithWalletParams): Promise<LoginResult> {
-  const connector = getConnector(params.chain, params.options);
+  const connector = await getConnector(params.chain, params.options);
   try {
     const account = await connector.connect(params.walletId);
     const proof = await connector.signLogin(account, params.challenge);

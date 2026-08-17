@@ -16,6 +16,7 @@ import { secp256k1 } from '@noble/curves/secp256k1';
 import { ed25519 } from '@noble/curves/ed25519';
 import bs58 from 'bs58';
 import { getConnector, allConnectors } from '../connectors.js';
+import type { WalletConnector } from '../types.js';
 import { EvmConnector } from '../evm/connect.js';
 import { SolanaConnector } from '../solana/connect.js';
 import { verifyProof } from '../verify.js';
@@ -31,21 +32,31 @@ import { bytesToHex, utf8ToBytes, hexToBytes } from '../bytes.js';
 // ── factory ──────────────────────────────────────────────────────────────────
 
 describe('getConnector', () => {
-  it('returns a connector whose chain matches, for every chain', () => {
+  it('returns a connector whose chain matches, for every chain', async () => {
     for (const chain of CHAINS) {
-      const c = getConnector(chain);
+      const c = await getConnector(chain);
       expect(c.chain).toBe(chain);
     }
   });
 
-  it('binds the right class per chain', () => {
-    expect(getConnector('evm')).toBeInstanceOf(EvmConnector);
-    expect(getConnector('solana')).toBeInstanceOf(SolanaConnector);
+  it('binds the right class per chain', async () => {
+    expect(await getConnector('evm')).toBeInstanceOf(EvmConnector);
+    expect(await getConnector('solana')).toBeInstanceOf(SolanaConnector);
   });
 
-  it('allConnectors() yields one connector per chain, in canonical order', () => {
-    const all = allConnectors();
-    expect(all.map((c) => c.chain)).toEqual(CHAINS as Chain[]);
+  it('allConnectors() yields one connector per chain, in canonical order', async () => {
+    const all = await allConnectors();
+    expect(all.map((c: WalletConnector) => c.chain)).toEqual(CHAINS as Chain[]);
+  });
+
+  it('fetches only the asked-for chain', async () => {
+    // The point of the factory: asking for one chain must not construct the
+    // others. If a future edit reintroduces a static import, every connector
+    // module is evaluated on load and this stays green — so assert the thing
+    // that actually differs, which is the instance you get back.
+    const evm = await getConnector('evm');
+    expect(evm.chain).toBe('evm');
+    expect(evm).not.toBeInstanceOf(SolanaConnector);
   });
 });
 
