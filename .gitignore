@@ -5,6 +5,5 @@ dist/
 coverage/
 .vitest/
 # symlinked agent guidance — never commit
-CLAUDE.md
 AGENTS.md
 GEMINI.md
