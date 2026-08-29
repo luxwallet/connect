@@ -1,6 +1,6 @@
 {
   "name": "@luxwallet/connect",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Multi-chain wallet connect + Sign-In-With-X (CAIP-122) for EVM, Solana, Bitcoin, TON, XRP, Polkadot, Cardano. MIT, zero GPL.",
   "license": "MIT",
   "type": "module",
@@ -19,6 +19,10 @@
     "./caip122": {
       "types": "./dist/caip122.d.ts",
       "default": "./dist/caip122.js"
+    },
+    "./nonce": {
+      "types": "./dist/nonce.d.ts",
+      "default": "./dist/nonce.js"
     },
     "./connectors": {
       "types": "./dist/connectors.d.ts",
