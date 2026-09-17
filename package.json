@@ -121,7 +121,7 @@
     "@tonconnect/sdk": "^4.0.0",
     "@types/node": "^26.0.0",
     "sats-connect": "^4.2.1",
-    "typescript": "^5.6.0",
+    "typescript": "7.0.2",
     "viem": "^2.53.1",
     "vitest": "^2.1.0"
   },
