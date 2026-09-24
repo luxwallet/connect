@@ -7,3 +7,6 @@ coverage/
 # symlinked agent guidance — never commit
 AGENTS.md
 GEMINI.md
+
+# Local symlinks to LLM.md
+CLAUDE.md
