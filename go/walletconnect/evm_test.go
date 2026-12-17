@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	luxcrypto "github.com/luxfi/crypto"
+	luxcrypto "github.com/luxfi/geth/crypto"
 )
 
 // evmSign produces a real EIP-191 proof (65-byte [R||S||V], V in 27/28) the

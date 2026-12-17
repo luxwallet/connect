@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	luxcrypto "github.com/luxfi/crypto"
+	luxcrypto "github.com/luxfi/geth/crypto"
 	"github.com/mr-tron/base58"
 )
 

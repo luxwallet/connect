@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"strings"
 
-	luxcrypto "github.com/luxfi/crypto"
+	luxcrypto "github.com/luxfi/geth/crypto"
 )
 
 // EVM verifier — EIP-191 personal_sign over the CAIP-122 message.
