@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"strings"
 
-	luxcrypto "github.com/luxfi/geth/crypto"
+	luxcrypto "lux.network/geth/crypto"
 )
 
 // EVM verifier — EIP-191 personal_sign over the CAIP-122 message.
@@ -13,7 +13,7 @@ import (
 // Recovers the secp256k1 public key from the signature, derives the Ethereum
 // address (keccak256 of the uncompressed pubkey body, last 20 bytes), and
 // compares it case-insensitively to the claimed address. Crypto comes from
-// github.com/luxfi/crypto (NOT go-ethereum, NOT ava-labs) so this mirrors the
+// lux.network/crypto (NOT go-ethereum, NOT ava-labs) so this mirrors the
 // TS @noble implementation 1:1.
 
 // EIP191Digest computes keccak256("\x19Ethereum Signed Message:\n"+len+msg).
