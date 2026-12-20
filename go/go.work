@@ -5,6 +5,6 @@
 // does not contain modules listed in go.work". This local workspace scopes the
 // toolchain to just this module. It is intentionally NOT added to the shared
 // lux workspace.
-go 1.26.4
+go 1.27.1
 
 use .

@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	luxcrypto "lux.network/geth/crypto"
 	"github.com/mr-tron/base58"
+	luxcrypto "lux.network/geth/crypto"
 )
 
 func nowTime() time.Time { return time.UnixMilli(fixedNow) }
